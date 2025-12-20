@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客列表 - SelfBlog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">SelfBlog</h1>
+            <ul class="nav-menu">
+                <li><a href="simple-index.html" class="nav-link">首页</a></li>
+                <li><a href="simple-blogs.html" class="nav-link">博客</a></li>
+                <li><a href="simple-index.html#about" class="nav-link">关于</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 博客列表页面标题 -->
+    <section class="blogs-header">
+        <div class="container">
+            <h2 class="section-title">所有博客</h2>
+            <p class="section-subtitle">分享技术、生活和思考的点滴</p>
+        </div>
+    </section>
+
+    <!-- 博客文章列表 -->
+    <section class="blogs-list">
+        <div class="container">
+            <div class="blogs-container" id="blogsContainer">
+                <!-- 博客列表将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 SelfBlog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 直接在页面中嵌入博客数据
+        const blogsData = [
+            {
+                "id": "blog-1766225380810",
+                "title": "测试1",
+                "date": "2025-12-20",
+                "category": "测试",
+                "excerpt": "这是一篇关于测试的博客文章，用于测试博客系统是否正常工作。",
+                "image": "https://picsum.photos/seed/test1/400/300",
+                "url": "blogs/测试1"
+            },
+            {
+                "id": "blog-1766225112878",
+                "title": "测试新目录结构",
+                "date": "2025-12-20",
+                "category": "测试",
+                "excerpt": "这是一个用于测试新目录结构的博客，验证每篇博客是否能放在对应的文件夹下。",
+                "image": "https://picsum.photos/seed/test2/400/300",
+                "url": "blogs/test-directory-structure"
+            },
+            {
+                "id": "blog-1",
+                "title": "如何开始学习前端开发",
+                "date": "2025-12-18",
+                "category": "技术",
+                "excerpt": "前端开发是一个充满活力和机遇的领域，本文将分享我学习前端开发的经验和建议，包括学习路径、资源推荐和实践方法...",
+                "image": "https://picsum.photos/seed/blog1/400/300",
+                "url": "blogs/how-to-start-frontend-development"
+            },
+            {
+                "id": "blog-2",
+                "title": "高效工作的5个习惯",
+                "date": "2025-12-15",
+                "category": "生活",
+                "excerpt": "在快节奏的现代生活中，高效工作变得越来越重要。本文将介绍5个帮助你提高工作效率的习惯，包括时间管理、任务优先级和工作环境优化...",
+                "image": "https://picsum.photos/seed/blog2/400/300",
+                "url": "blogs/5-habits-for-productive-work"
+            },
+            {
+                "id": "blog-3",
+                "title": "关于成长的一些思考",
+                "date": "2025-12-10",
+                "category": "思考",
+                "excerpt": "成长是一个终身的过程，本文将分享我对成长的理解和一些有助于成长的方法，包括持续学习、接受挑战和反思总结...",
+                "image": "https://picsum.photos/seed/blog3/400/300",
+                "url": "blogs/thoughts-on-growth"
+            },
+            {
+                "id": "blog-4",
+                "title": "CSS Grid布局完全指南",
+                "date": "2025-12-05",
+                "category": "技术",
+                "excerpt": "CSS Grid是一种强大的二维布局系统，本文将详细介绍其核心概念和使用方法，包括网格容器、网格项、网格线和响应式设计...",
+                "image": "https://picsum.photos/seed/blog4/400/300",
+                "url": "blogs/css-grid-complete-guide"
+            },
+            {
+                "id": "blog-5",
+                "title": "如何保持工作与生活的平衡",
+                "date": "2025-11-28",
+                "category": "生活",
+                "excerpt": "在忙碌的现代生活中，保持工作与生活的平衡变得越来越重要。本文将分享一些实用的建议，包括设定边界、合理安排时间和关注身心健康...",
+                "image": "https://picsum.photos/seed/blog5/400/300",
+                "url": "blogs/work-life-balance"
+            },
+            {
+                "id": "blog-6",
+                "title": "JavaScript异步编程最佳实践",
+                "date": "2025-11-20",
+                "category": "技术",
+                "excerpt": "异步编程是JavaScript的核心特性之一，本文将介绍异步编程的各种方法和最佳实践，包括回调函数、Promise和async/await...",
+                "image": "https://picsum.photos/seed/blog6/400/300",
+                "url": "blogs/javascript-async-best-practices"
+            },
+            {
+                "id": "blog-7",
+                "title": "React Hooks完全指南",
+                "date": "2025-11-15",
+                "category": "技术",
+                "excerpt": "React Hooks是React 16.8引入的新特性，本文将详细介绍常用的Hooks及其使用方法，包括useState、useEffect、useContext和自定义Hooks...",
+                "image": "https://picsum.photos/seed/blog7/400/300",
+                "url": "blogs/react-hooks-complete-guide"
+            },
+            {
+                "id": "blog-8",
+                "title": "为什么持续学习很重要",
+                "date": "2025-11-10",
+                "category": "思考",
+                "excerpt": "在快速变化的时代，持续学习变得越来越重要。本文将探讨持续学习的好处，包括适应变化、提升竞争力和丰富人生...",
+                "image": "https://picsum.photos/seed/blog8/400/300",
+                "url": "blogs/importance-of-continuous-learning"
+            },
+            {
+                "id": "blog-9",
+                "title": "Node.js入门指南",
+                "date": "2025-11-05",
+                "category": "技术",
+                "excerpt": "Node.js是一个基于Chrome V8引擎的JavaScript运行时，本文将介绍Node.js的基本概念、安装方法和核心模块，帮助你快速入门...",
+                "image": "https://picsum.photos/seed/blog9/400/300",
+                "url": "blogs/nodejs-getting-started"
+            },
+            {
+                "id": "blog-10",
+                "title": "健康生活的10个小习惯",
+                "date": "2025-10-30",
+                "category": "生活",
+                "excerpt": "健康是人生最宝贵的财富，本文将分享10个简单易行的健康生活习惯，包括合理饮食、适量运动和良好的睡眠...",
+                "image": "https://picsum.photos/seed/blog10/400/300",
+                "url": "blogs/10-healthy-lifestyle-habits"
+            },
+            {
+                "id": "blog-11",
+                "title": "TypeScript入门教程",
+                "date": "2025-10-25",
+                "category": "技术",
+                "excerpt": "TypeScript是JavaScript的超集，添加了静态类型系统。本文将介绍TypeScript的基本概念、语法和使用方法，帮助你快速上手...",
+                "image": "https://picsum.photos/seed/blog11/400/300",
+                "url": "blogs/typescript-getting-started"
+            },
+            {
+                "id": "blog-12",
+                "title": "如何设定和实现目标",
+                "date": "2025-10-20",
+                "category": "思考",
+                "excerpt": "设定明确的目标是成功的第一步，本文将分享设定和实现目标的方法，包括SMART原则、行动计划和持续跟踪...",
+                "image": "https://picsum.photos/seed/blog12/400/300",
+                "url": "blogs/how-to-set-and-achieve-goals"
+            },
+            {
+                "id": "blog-13",
+                "title": "Git版本控制完全指南",
+                "date": "2025-10-15",
+                "category": "技术",
+                "excerpt": "Git是目前最流行的分布式版本控制系统，本文将介绍Git的基本概念、常用命令和工作流程，帮助你掌握版本控制...",
+                "image": "https://picsum.photos/seed/blog13/400/300",
+                "url": "blogs/git-version-control-guide"
+            },
+            {
+                "id": "blog-14",
+                "title": "旅行的意义",
+                "date": "2025-10-10",
+                "category": "生活",
+                "excerpt": "旅行是一种很好的放松和学习方式，本文将分享我对旅行意义的理解，包括开阔眼界、体验不同文化和认识自己...",
+                "image": "https://picsum.photos/seed/blog14/400/300",
+                "url": "blogs/meaning-of-travel"
+            },
+            {
+                "id": "blog-15",
+                "title": "Vue.js 3完全指南",
+                "date": "2025-10-05",
+                "category": "技术",
+                "excerpt": "Vue.js是一个渐进式JavaScript框架，本文将介绍Vue.js 3的新特性和核心概念，包括组合式API、响应式系统和组件开发...",
+                "image": "https://picsum.photos/seed/blog15/400/300",
+                "url": "blogs/vuejs-3-complete-guide"
+            },
+            {
+                "id": "blog-16",
+                "title": "如何提高专注力",
+                "date": "2025-09-30",
+                "category": "思考",
+                "excerpt": "在信息爆炸的时代，保持专注力变得越来越困难。本文将分享一些提高专注力的方法，包括减少干扰、设定时间块和冥想练习...",
+                "image": "https://picsum.photos/seed/blog16/400/300",
+                "url": "blogs/how-to-improve-focus"
+            },
+            {
+                "id": "blog-17",
+                "title": "Web性能优化最佳实践",
+                "date": "2025-09-25",
+                "category": "技术",
+                "excerpt": "Web性能优化对于提升用户体验和SEO排名至关重要。本文将介绍Web性能优化的各种方法，包括资源压缩、缓存策略和懒加载...",
+                "image": "https://picsum.photos/seed/blog17/400/300",
+                "url": "blogs/web-performance-optimization"
+            },
+            {
+                "id": "blog-18",
+                "title": "阅读的好处",
+                "date": "2025-09-20",
+                "category": "生活",
+                "excerpt": "阅读是一种很好的学习和放松方式，本文将分享阅读的各种好处，包括增加知识、提高思维能力和减轻压力...",
+                "image": "https://picsum.photos/seed/blog18/400/300",
+                "url": "blogs/benefits-of-reading"
+            },
+            {
+                "id": "blog-19",
+                "title": "GraphQL入门教程",
+                "date": "2025-09-15",
+                "category": "技术",
+                "excerpt": "GraphQL是一种用于API的查询语言，本文将介绍GraphQL的基本概念、语法和使用方法，帮助你快速入门...",
+                "image": "https://picsum.photos/seed/blog19/400/300",
+                "url": "blogs/graphql-getting-started"
+            },
+            {
+                "id": "blog-20",
+                "title": "如何培养良好的习惯",
+                "date": "2025-09-10",
+                "category": "思考",
+                "excerpt": "良好的习惯是成功的基础，本文将分享培养良好习惯的方法，包括从小事做起、设定明确的目标和持续坚持...",
+                "image": "https://picsum.photos/seed/blog20/400/300",
+                "url": "blogs/how-to-develop-good-habits"
+            }
+        ];
+
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. 渲染所有博客
+            renderBlogs(blogsData, 'blogsContainer', 'blog-item');
+
+            // 2. 移动端菜单功能
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    menuToggle.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+
+        // 渲染博客列表的通用函数
+        function renderBlogs(blogs, containerId, cardClass) {
+            const container = document.getElementById(containerId);
+            if (!container) {
+                console.error('容器元素未找到:', containerId);
+                return;
+            }
+
+            // 清空容器
+            container.innerHTML = '';
+
+            // 渲染博客卡片
+            blogs.forEach((blog, index) => {
+                const blogCard = document.createElement('article');
+                blogCard.className = cardClass;
+                blogCard.style.animationDelay = `${index * 0.1}s`;
+                
+                blogCard.innerHTML = `
+                    <div class="blog-image">
+                        <img src="${blog.image}" alt="${blog.title}">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">${blog.date}</span>
+                            <span class="blog-category">${blog.category}</span>
+                        </div>
+                        <h3 class="blog-title">${blog.title}</h3>
+                        <p class="blog-excerpt">${blog.excerpt}</p>
+                        <a href="${blog.url}" class="btn btn-secondary">阅读更多</a>
+                    </div>
+                `;
+                
+                container.appendChild(blogCard);
+            });
+        }
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

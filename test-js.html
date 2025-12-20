@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试JavaScript</title>
+</head>
+<body>
+    <h1>测试博客动态加载</h1>
+    <div id="test-result"></div>
+
+    <script>
+        // 测试加载blogs-data.json
+        async function testLoadBlogs() {
+            const resultDiv = document.getElementById('test-result');
+            
+            try {
+                resultDiv.innerHTML = '<p>正在加载博客数据...</p>';
+                
+                const response = await fetch('blogs-data.json');
+                resultDiv.innerHTML += `<p>请求状态: ${response.status}</p>`;
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                resultDiv.innerHTML += `<p>成功加载博客数据!</p>`;
+                resultDiv.innerHTML += `<p>博客数量: ${data.length}</p>`;
+                
+                // 显示前3条博客标题
+                resultDiv.innerHTML += '<h3>前3条博客:</h3>';
+                data.slice(0, 3).forEach((blog, index) => {
+                    resultDiv.innerHTML += `<p>${index + 1}. ${blog.title}</p>`;
+                });
+                
+            } catch (error) {
+                resultDiv.innerHTML += `<p style="color: red;">错误: ${error.message}</p>`;
+                resultDiv.innerHTML += `<p style="color: red;">详细信息: ${error.stack}</p>`;
+            }
+        }
+
+        // 页面加载完成后执行测试
+        window.onload = testLoadBlogs;
+    </script>
+</body>
+</html>

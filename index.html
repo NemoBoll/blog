@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人博客 - SelfBlog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">SelfBlog</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="blogs.html" class="nav-link">博客</a></li>
+                <li><a href="#about" class="nav-link">关于</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>欢迎来到我的个人博客</h2>
+                <p>分享技术、生活和思考</p>
+                <a href="blogs.html" class="btn btn-primary">查看博客</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 博客文章列表 -->
+    <section class="posts" id="posts">
+        <div class="container">
+            <h2 class="section-title">最新博客</h2>
+            <div class="posts-grid" id="postsGrid">
+                <!-- 博客列表将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/author/400/400" alt="作者头像">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">关于我</h2>
+                    <p>大家好，我是一名热爱技术和写作的开发者。我喜欢分享自己的学习经验、技术心得和生活感悟。</p>
+                    <p>本博客用于记录个人的学习历程和成长过程</p>
+                    <div class="social-links">
+                        <a href="https://github.com/NemoBoll" class="social-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 SelfBlog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 直接在页面中嵌入博客数据
+        const blogsData = [
+            {
+                "id": "blog-1766225380810",
+                "title": "测试1",
+                "date": "2025-12-20",
+                "category": "测试",
+                "excerpt": "这是一篇关于测试的博客文章，用于测试博客系统是否正常工作。",
+                "image": "https://picsum.photos/seed/test1/600/400",
+                "url": "blogs/测试1"
+            },
+            {
+                "id": "blog-1766225112878",
+                "title": "测试新目录结构",
+                "date": "2025-12-20",
+                "category": "测试",
+                "excerpt": "这是一个用于测试新目录结构的博客，验证每篇博客是否能放在对应的文件夹下。",
+                "image": "https://picsum.photos/seed/test2/600/400",
+                "url": "blogs/test-directory-structure"
+            },
+            {
+                "id": "blog-1",
+                "title": "如何开始学习前端开发",
+                "date": "2025-12-18",
+                "category": "技术",
+                "excerpt": "前端开发是一个充满活力和机遇的领域，本文将分享我学习前端开发的经验和建议，包括学习路径、资源推荐和实践方法...",
+                "image": "https://picsum.photos/seed/blog1/600/400",
+                "url": "blogs/how-to-start-frontend-development"
+            },
+            {
+                "id": "blog-2",
+                "title": "高效工作的5个习惯",
+                "date": "2025-12-15",
+                "category": "生活",
+                "excerpt": "在快节奏的现代生活中，高效工作变得越来越重要。本文将介绍5个帮助你提高工作效率的习惯，包括时间管理、任务优先级和工作环境优化...",
+                "image": "https://picsum.photos/seed/blog2/600/400",
+                "url": "blogs/5-habits-for-productive-work"
+            },
+            {
+                "id": "blog-3",
+                "title": "关于成长的一些思考",
+                "date": "2025-12-10",
+                "category": "思考",
+                "excerpt": "成长是一个终身的过程，本文将分享我对成长的理解和一些有助于成长的方法，包括持续学习、接受挑战和反思总结...",
+                "image": "https://picsum.photos/seed/blog3/600/400",
+                "url": "blogs/thoughts-on-growth"
+            },
+            {
+                "id": "blog-4",
+                "title": "CSS Grid布局完全指南",
+                "date": "2025-12-05",
+                "category": "技术",
+                "excerpt": "CSS Grid是一种强大的二维布局系统，本文将详细介绍其核心概念和使用方法，包括网格容器、网格项、网格线和响应式设计...",
+                "image": "https://picsum.photos/seed/blog4/600/400",
+                "url": "blogs/css-grid-complete-guide"
+            }
+        ];
+
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. 渲染博客列表（最新6篇）
+            renderBlogs(blogsData.slice(0, 6), 'postsGrid', 'post-card');
+
+            // 2. 移动端菜单功能
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.querySelector('.nav-menu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    menuToggle.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+
+        // 渲染博客列表的通用函数
+        function renderBlogs(blogs, containerId, cardClass) {
+            const container = document.getElementById(containerId);
+            if (!container) {
+                console.error('容器元素未找到:', containerId);
+                return;
+            }
+
+            // 清空容器
+            container.innerHTML = '';
+
+            // 渲染博客卡片
+            blogs.forEach((blog, index) => {
+                const blogCard = document.createElement('article');
+                blogCard.className = cardClass;
+                blogCard.style.animationDelay = `${index * 0.1}s`;
+                
+                blogCard.innerHTML = `
+                    <div class="${cardClass.replace('-card', '-image')}">
+                        <img src="${blog.image}" alt="${blog.title}">
+                    </div>
+                    <div class="${cardClass.replace('-card', '-content')}">
+                        <div class="${cardClass.replace('-card', '-meta')}">
+                            <span class="${cardClass.replace('-card', '-date')}">${blog.date}</span>
+                            <span class="${cardClass.replace('-card', '-category')}">${blog.category}</span>
+                        </div>
+                        <h3 class="${cardClass.replace('-card', '-title')}">${blog.title}</h3>
+                        <p class="${cardClass.replace('-card', '-excerpt')}">${blog.excerpt}</p>
+                        <a href="${blog.url}" class="btn btn-secondary">阅读更多</a>
+                    </div>
+                `;
+                
+                container.appendChild(blogCard);
+            });
+        }
+    </script>
+</body>
+</html>
